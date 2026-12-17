@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills - Teeqah Portfolio</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================
+           RESET & GENERAL STYLES
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: #123624; /* Deep Forest Green */
+            color: #E0B9B4; /* Soft Blush Pink */
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ==========================================
+           BACKGROUND GLOW BLOBS
+           ========================================== */
+        .bg-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.35;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: #8B615C;
+            top: -50px;
+            left: -100px;
+        }
+
+        .blob-2 {
+            width: 450px;
+            height: 450px;
+            background: #361612;
+            top: 200px;
+            right: -100px;
+        }
+
+        .blob-3 {
+            width: 350px;
+            height: 350px;
+            background: #E0B9B4;
+            bottom: 50px;
+            left: 30%;
+        }
+
+        /* ==========================================
+           NAVBAR
+           ========================================== */
+        .navbar {
+            width: 100%;
+            padding: 20px 8%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            backdrop-filter: blur(15px);
+            background: rgba(18, 54, 36, 0.85);
+            border-bottom: 1px solid rgba(224, 185, 180, 0.15);
+        }
+
+        .navcontainer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #8B615C, #361612);
+            color: #E0B9B4;
+            font-weight: 800;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 1rem;
+            border: 1px solid rgba(224, 185, 180, 0.2);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text strong {
+            font-size: 1.1rem;
+            color: #E0B9B4;
+        }
+
+        .logo-text small {
+            font-size: 0.75rem;
+            color: rgba(224, 185, 180, 0.7);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: rgba(224, 185, 180, 0.75);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #FFFFFF;
+        }
+
+        /* ==========================================
+           BUTTONS & BADGES
+           ========================================== */
+        .btn-primary {
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s transform, 0.3s box-shadow;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #8B615C 0%, #361612 100%);
+            color: #E0B9B4;
+            border: 1px solid rgba(224, 185, 180, 0.3);
+            box-shadow: 0 4px 20px rgba(54, 22, 18, 0.5);
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(139, 97, 92, 0.4);
+            color: #FFFFFF;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(54, 22, 18, 0.5);
+            border: 1px solid rgba(224, 185, 180, 0.2);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #E0B9B4;
+            margin-bottom: 15px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #E0B9B4;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #E0B9B4;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #E0B9B4, #8B615C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ==========================================
+           PAGE HEADING
+           ========================================== */
+        .page-heading {
+            padding-top: 150px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .hero-name {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .header-desc {
+            margin: 0 auto;
+            font-size: 1rem;
+            color: rgba(224, 185, 180, 0.85);
+        }
+
+        /* ==========================================
+           SKILLS SECTION LAYOUT
+           ========================================== */
+        .skills-container {
+            max-width: 1000px;
+            margin: 0 auto 100px;
+            padding: 0 8%;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .skills-detail-card {
+            background: rgba(54, 22, 18, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(224, 185, 180, 0.25);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .skills-detail-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(224, 185, 180, 0.4);
+        }
+
+        .skills-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skills-text h2 {
+            font-size: 1.8rem;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .skills-text h2 i {
+            color: #E0B9B4;
+            font-size: 1.5rem;
+        }
+
+        .skills-text h3 {
+            font-size: 1.1rem;
+            color: #E0B9B4;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .skills-text p {
+            font-size: 0.98rem;
+            color: rgba(224, 185, 180, 0.9);
+            line-height: 1.7;
+        }
+
+        /* DIAMOND SKILL LEVEL INDICATOR */
+        .skill-level {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .diamond {
+            width: 14px;
+            height: 14px;
+            transform: rotate(45deg);
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .diamond.filled {
+            background: linear-gradient(135deg, #E0B9B4, #8B615C);
+            box-shadow: 0 0 8px rgba(224, 185, 180, 0.6);
+            border: 1px solid #E0B9B4;
+        }
+
+        .diamond.empty {
+            background: rgba(18, 54, 36, 0.6);
+            border: 1px solid rgba(224, 185, 180, 0.25);
+        }
+
+        /* ==========================================
+           FOOTER
+           ========================================== */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: rgba(224, 185, 180, 0.6);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(224, 185, 180, 0.1);
+        }
+
+        .footer a {
+            color: #E0B9B4;
+        }
+
+        .footer a:hover {
+            color: #FFFFFF;
+        }
+
+        /* ==========================================
+           RESPONSIVE DESIGN (MOBILE/TABLET)
+           ========================================== */
+        @media (max-width: 968px) {
+            .hero-name {
+                font-size: 2.8rem;
+            }
+
+            .skills-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .skills-detail-card {
+                padding: 25px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animated Gradients -->
+    <div class="bg-glow blob-1"></div>
+    <div class="bg-glow blob-2"></div>
+    <div class="bg-glow blob-3"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navcontainer">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-badge">TP</span>
+                    <div class="logo-text">
+                        <strong>Teeqah</strong>
+                        <small>Designer & Editor</small>
+                    </div>
+                </a>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="experiences.html">Experiences</a></li>
+                <li><a href="skills.html" class="active">Skills</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="contact.html" class="btn-primary btn-gradient">Hire Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-heading">
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            Technical & Creative Proficiency
+        </div>
+        <h1 class="hero-name">My <span class="gradient-text">Skills</span></h1>
+        <p class="description header-desc">A detailed overview of my software proficiencies, design capabilities, and web development experience.</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="skills-container">
+
+        <!-- Skill 1: Photoshop -->
+        <div class="skills-detail-card">
+            <div class="skills-header">
+                <div class="skills-text">
+                    <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Photoshop</h2>
+                </div>
+                <div class="skill-level">
+                    <span class="diamond filled"></span>
+                    <span class="diamond filled"></span>
+                    <span class="diamond filled"></span>
+                    <span class="diamond empty"></span>
+                    <span class="diamond empty"></span>
+                    <span class="diamond empty"></span>
+                    <span class="diamond empty"></span>
+                </div>
+            </div>
+            <div class="skills-text">
+                <h3>Basic Adobe Photoshop Skills</h3>
+                <p>Possess foundational skills in Adobe Photoshop, with hands-on experience in facial retouching to create a smooth yet natural finish. Skilled in utilizing core editing tools like spot healing, layer adjustments, and color correction to elevate image quality while preserving realistic detail.</p>
+            </div>
+        </div>
+
+        <!-- Skill 2: Web Building -->
+        <div class="skills-detail-card">
+            <div class="skills-header">
+                <div class="skills-text">
+                    <h2><i class="fa-solid fa-code"></i> Web Building</h2>
+                </div>
+                <div class="skill-level">
+                    <span class="diamond filled"></span>
+                    <span class="diamond filled"></span>
+                    <span class="diamond filled"></span>
+                    <span class="diamond empty"></span>
+                    <span class="diamond empty"></span>
+                    <span class="diamond empty"></span>
+                    <span class="diamond empty"></span>
+                </div>
+            </div>
+            <div class="skills-text">
+                <h3>Basic Web Development (HTML & CSS)</h3>
+                <p>Proficient in crafting and styling simple, responsive web pages using HTML and CSS. Well-versed in structural elements, semantic tags, and foundational layout methods such as Flexbox and element positioning. Skilled in applying typographic styles, color schemes, spacing, and interactive hover effects to deliver clean and intuitive user interfaces.</p>
+            </div>
+        </div>
+
+        <!-- Skill 3: CapCut -->
+        <div class="skills-detail-card">
+            <div class="skills-header">
+                <div class="skills-text">
+                    <h2><i class="fa-solid fa-video"></i> CapCut</h2>
+                </div>
+                <div class="skill-level">
+                    <span class="diamond filled"></span>
+                    <span class="diamond filled"></span>
+                    <span class="diamond filled"></span>
+                    <span class="diamond filled"></span>
+                    <span class="diamond empty"></span>
+                    <span class="diamond empty"></span>
+                    <span class="diamond empty"></span>
+                </div>
+            </div>
+            <div class="skills-text">
+                <h3>Video Editing with CapCut</h3>
+                <p>Proficient in using CapCut to create engaging short-form video content, combining clips, transitions, text overlays, and background music for polished outputs. Familiar with basic editing tools such as trimming, speed adjustment, filters, and effects to enhance storytelling and visual appeal. Confident in producing social media–ready videos efficiently while maintaining a clean and cohesive aesthetic.</p>
+            </div>
+        </div>
+
+        <!-- Skill 4: Canva -->
+        <div class="skills-detail-card">
+            <div class="skills-header">
+                <div class="skills-text">
+                    <h2><i class="fa-solid fa-palette"></i> Canva</h2>
+                </div>
+                <div class="skill-level">
+                    <span class="diamond filled"></span>
+                    <span class="diamond filled"></span>
+                    <span class="diamond filled"></span>
+                    <span class="diamond filled"></span>
+                    <span class="diamond filled"></span>
+                    <span class="diamond empty"></span>
+                    <span class="diamond empty"></span>
+                </div>
+            </div>
+            <div class="skills-text">
+                <h3>Intermediate Canva Proficiency</h3>
+                <p>Consistently create engaging visual designs using Canva, combining efficiency with a creative eye. Experienced in producing a range of digital assets including social media graphics, slide decks, posters, and infographics by making the most of Canva’s templates, design tools, and customization features. Confident in delivering fast edits while upholding visual coherence and brand identity.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Teeqah. All rights reserved. | <a href="contact.html">Contact me</a></p>
+    </footer>
+
+</body>
+</html>

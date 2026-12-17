@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Teeqah Portfolio</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================
+           RESET & GENERAL STYLES
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: #123624; /* Deep Forest Green */
+            color: #E0B9B4; /* Soft Blush Pink */
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ==========================================
+           BACKGROUND GLOW BLOBS
+           ========================================== */
+        .bg-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.35;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: #8B615C;
+            top: -50px;
+            left: -100px;
+        }
+
+        .blob-2 {
+            width: 450px;
+            height: 450px;
+            background: #361612;
+            top: 200px;
+            right: -100px;
+        }
+
+        .blob-3 {
+            width: 350px;
+            height: 350px;
+            background: #E0B9B4;
+            bottom: 50px;
+            left: 30%;
+        }
+
+        /* ==========================================
+           NAVBAR
+           ========================================== */
+        .navbar {
+            width: 100%;
+            padding: 20px 8%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            backdrop-filter: blur(15px);
+            background: rgba(18, 54, 36, 0.85);
+            border-bottom: 1px solid rgba(224, 185, 180, 0.15);
+        }
+
+        .navcontainer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #8B615C, #361612);
+            color: #E0B9B4;
+            font-weight: 800;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 1rem;
+            border: 1px solid rgba(224, 185, 180, 0.2);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text strong {
+            font-size: 1.1rem;
+            color: #E0B9B4;
+        }
+
+        .logo-text small {
+            font-size: 0.75rem;
+            color: rgba(224, 185, 180, 0.7);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: rgba(224, 185, 180, 0.75);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #FFFFFF;
+        }
+
+        /* ==========================================
+           BUTTONS & BADGES
+           ========================================== */
+        .btn-primary {
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s transform, 0.3s box-shadow;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #8B615C 0%, #361612 100%);
+            color: #E0B9B4;
+            border: 1px solid rgba(224, 185, 180, 0.3);
+            box-shadow: 0 4px 20px rgba(54, 22, 18, 0.5);
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(139, 97, 92, 0.4);
+            color: #FFFFFF;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(54, 22, 18, 0.5);
+            border: 1px solid rgba(224, 185, 180, 0.2);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #E0B9B4;
+            margin-bottom: 15px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #E0B9B4;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #E0B9B4;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #E0B9B4, #8B615C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ==========================================
+           PAGE HEADING
+           ========================================== */
+        .page-heading {
+            padding-top: 150px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .hero-name {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .header-desc {
+            margin: 0 auto;
+            font-size: 1rem;
+            color: rgba(224, 185, 180, 0.85);
+        }
+
+        /* ==========================================
+           PORTFOLIO SECTION LAYOUT
+           ========================================== */
+        .portfolio-section {
+            max-width: 1200px;
+            margin: 0 auto 100px;
+            padding: 0 8%;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .work {
+            background: rgba(54, 22, 18, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(224, 185, 180, 0.25);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        .work h2 {
+            font-size: 1.8rem;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .work h2 i {
+            color: #E0B9B4;
+            font-size: 1.5rem;
+        }
+
+        .section-description {
+            font-size: 0.98rem;
+            color: rgba(224, 185, 180, 0.85);
+            line-height: 1.7;
+            margin: 0 auto 30px auto;
+            max-width: 800px;
+        }
+
+        /* WORK IMAGES GRID (CENTERED & ORIGINAL SIZE) */
+        .work-images {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .image-item {
+            position: relative;
+            border-radius: 16px;
+            padding: 8px;
+            background: linear-gradient(135deg, rgba(224, 185, 180, 0.4), rgba(139, 97, 92, 0.3), rgba(54, 22, 18, 0.6));
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 100%;
+        }
+
+        .image-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(139, 97, 92, 0.3);
+        }
+
+        .image-item img {
+            max-width: 100%;
+            height: auto;
+            max-height: 450px;
+            object-fit: contain;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .logo-work .image-item img {
+            max-height: 300px;
+            max-width: 300px;
+        }
+
+        /* ==========================================
+           FOOTER
+           ========================================== */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: rgba(224, 185, 180, 0.6);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(224, 185, 180, 0.1);
+        }
+
+        .footer a {
+            color: #E0B9B4;
+        }
+
+        .footer a:hover {
+            color: #FFFFFF;
+        }
+
+        /* ==========================================
+           RESPONSIVE DESIGN (MOBILE/TABLET)
+           ========================================== */
+        @media (max-width: 968px) {
+            .hero-name {
+                font-size: 2.8rem;
+            }
+
+            .work {
+                padding: 25px;
+            }
+
+            .work-images {
+                gap: 16px;
+            }
+
+            .image-item img {
+                max-height: 320px;
+            }
+
+            .logo-work .image-item img {
+                max-height: 180px;
+                max-width: 180px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animated Gradients -->
+    <div class="bg-glow blob-1"></div>
+    <div class="bg-glow blob-2"></div>
+    <div class="bg-glow blob-3"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navcontainer">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-badge">TP</span>
+                    <div class="logo-text">
+                        <strong>Teeqah</strong>
+                        <small>Designer & Editor</small>
+                    </div>
+                </a>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="portfolio.html" class="active">Portfolio</a></li>
+                <li><a href="experiences.html">Experiences</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="contact.html" class="btn-primary btn-gradient">Hire Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-heading">
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            My Creative Works
+        </div>
+        <h1 class="hero-name">Design <span class="gradient-text">Portfolio</span></h1>
+        <p class="description header-desc">Explore my selected works in event posters, eBook covers, brand logos, infographics, and certificates.</p>
+    </header>
+
+    <!-- Portfolio Main Content -->
+    <main class="portfolio-section">
+
+        <!-- Work Category 1: Posters -->
+        <section class="work">
+            <h2><i class="fa-solid fa-image"></i> Event Posters</h2>
+            <p class="section-description">
+                Designed promotional posters for a diploma event during Semester 2 and created a customized poster for a kindergarten tournament, tailored to meet the client's specific requirements.
+            </p>
+            <div class="work-images">
+                <div class="image-item">
+                    <img src="images/poster 1.jpeg" alt="Event Poster 1" />
+                </div>
+                <div class="image-item">
+                    <img src="images/poster 2.jpeg" alt="Event Poster 2" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Category 2: Ebooks -->
+        <section class="work">
+            <h2><i class="fa-solid fa-book-open"></i> Ebook Covers</h2>
+            <p class="section-description">
+                Created multiple eBook covers for an online reading platform during my high school years, each designed to align with the preferences and requests of individual clients.
+            </p>
+            <div class="work-images">
+                <div class="image-item">
+                    <img src="images/ebook 1.jpeg" alt="Ebook Cover 1" />
+                </div>
+                <div class="image-item">
+                    <img src="images/ebook 2.jpeg" alt="Ebook Cover 2" />
+                </div>
+                <div class="image-item">
+                    <img src="images/ebook 3.jpeg" alt="Ebook Cover 3" />
+                </div>
+                <div class="image-item">
+                    <img src="images/ebook 4.jpeg" alt="Ebook Cover 4" />
+                </div>
+                <div class="image-item">
+                    <img src="images/ebook 5.jpeg" alt="Ebook Cover 5" />
+                </div>
+                <div class="image-item">
+                    <img src="images/ebook 6.jpeg" alt="Ebook Cover 6" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Category 3: Logos -->
+        <section class="work logo-work">
+            <h2><i class="fa-solid fa-pen-nib"></i> Simple Logos</h2>
+            <p class="section-description">
+                Consistently contributed to logo design for various assignments, ensuring each logo was thoughtfully crafted to align with the selected topic and theme.
+            </p>
+            <div class="work-images">
+                <div class="image-item">
+                    <img src="images/logo.jpeg" alt="Logo Design 1" />
+                </div>
+                <div class="image-item">
+                    <img src="images/logo 2.jpg" alt="Logo Design 2" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Category 4: Educational Social Media Infographic -->
+        <section class="work">
+            <h2><i class="fa-solid fa-share-nodes"></i> Educational Social Media Infographic</h2>
+            <p class="section-description">
+                Designed engaging educational infographics tailored for social media platforms, simplifying complex information into visually appealing carousel slides and posts.
+            </p>
+            <div class="work-images">
+                <div class="image-item">
+                    <img src="images/infographic 1.png" alt="Educational Infographic 1" />
+                </div>
+                <div class="image-item">
+                    <img src="images/infographic 2.png" alt="Educational Infographic 2" />
+                </div>
+                <div class="image-item">
+                    <img src="images/infographic 3.png" alt="Educational Infographic 3" />
+                </div>
+                <div class="image-item">
+                    <img src="images/infographic 4.png" alt="Educational Infographic 4" />
+                </div>
+                <div class="image-item">
+                    <img src="images/infographic 5.png" alt="Educational Infographic 5" />
+                </div>
+                <div class="image-item">
+                    <img src="images/infographic 6.png" alt="Educational Infographic 6" />
+                </div>
+                <div class="image-item">
+                    <img src="images/infographic 7.png" alt="Educational Infographic 7" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Category 5: Certificate Designing -->
+        <section class="work">
+            <h2><i class="fa-solid fa-award"></i> Certificate Designing</h2>
+            <p class="section-description">
+                Crafted formal and elegant certificate layouts tailored for academic events, competitions, and professional recognition.
+            </p>
+            <div class="work-images">
+                <div class="image-item">
+                    <img src="images/certificate 1.png" alt="Certificate Design 1" />
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Teeqah. All rights reserved. | <a href="contact.html">Contact me</a></p>
+    </footer>
+
+</body>
+</html>
